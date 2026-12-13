@@ -1,0 +1,1961 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APRL 장기 연구방향을 위한 학제 간 지식 탐색 — Situated Spatial Memory</title>
+
+  <!-- Modern Flagship Research Lab Typography: Plus Jakarta Sans, Newsreader, JetBrains Mono & Pretendard -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — HIGH-CONTRAST FLAGSHIP RESEARCH MANIFESTO
+       ========================================================================== */
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-slate: #F8FAFC;
+      --bg-dark: #09090B;
+      --bg-dark-card: #121216;
+      --bg-dark-elevated: #18181E;
+
+      --ink-black: #09090B;
+      --ink-slate: #52525B;
+      --ink-muted: #71717A;
+      --ink-light: #FAFAFA;
+      --ink-light-muted: #A1A1AA;
+
+      --cobalt: #1D4ED8;
+      --cobalt-bright: #2563EB;
+      --cobalt-soft: rgba(37, 99, 235, 0.08);
+      --teal: #0D9488;
+      --teal-soft: rgba(13, 148, 136, 0.09);
+
+      --border-hairline: #E4E4E7;
+      --border-strong: #09090B;
+      --border-dark: rgba(255, 255, 255, 0.12);
+
+      --font-sans: "Plus Jakarta Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-white);
+      color: var(--ink-black);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.78;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ==========================================================================
+       STICKY FROSTED TOP BAR & LIVE SCROLL PROGRESS
+       ========================================================================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 56px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .top-nav-inner {
+      max-width: 1180px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-mark {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-black);
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cobalt-bright), var(--teal));
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-slate);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.15s, background-color 0.15s;
+    }
+    .nav-pill:hover {
+      color: var(--ink-black);
+      background: var(--bg-slate);
+    }
+    .nav-pill.active {
+      color: #FFFFFF;
+      background: var(--ink-black);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+    .nav-btn {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-black);
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 6px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .nav-btn:hover {
+      border-color: var(--ink-black);
+      background: var(--bg-slate);
+    }
+    .kbd-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      background: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 0 5px;
+      line-height: 1.45;
+    }
+
+    .scroll-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2.5px;
+      background: transparent;
+      pointer-events: none;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cobalt-bright) 0%, var(--teal) 100%);
+      transition: width 0.08s linear;
+    }
+
+    /* ==========================================================================
+       TYPOGRAPHY & SHARED ELEMENTS
+       ========================================================================== */
+    h1, h2, h3 {
+      letter-spacing: -0.03em;
+      color: var(--ink-black);
+      margin-top: 0;
+    }
+    h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.24;
+      margin: 0 0 28px;
+      padding-top: 16px;
+      border-top: 2px solid var(--ink-black);
+      scroll-margin-top: 84px;
+    }
+    h3 {
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.32;
+      margin: 0 0 12px;
+      scroll-margin-top: 84px;
+    }
+    p { margin: 14px 0; color: #18181B; }
+    strong { font-weight: 700; color: var(--ink-black); }
+    ul { padding-left: 20px; margin: 14px 0; }
+    li { padding: 3px 0; }
+
+    a {
+      color: var(--cobalt);
+      text-decoration: underline;
+      text-decoration-color: rgba(29, 78, 216, 0.32);
+      text-underline-offset: 3px;
+      transition: color 0.15s, text-decoration-color 0.15s;
+    }
+    a:hover {
+      color: var(--teal);
+      text-decoration-color: var(--teal);
+    }
+
+    .cite {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      border-radius: 4px;
+      padding: 1px 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      vertical-align: 1px;
+      display: inline-block;
+      line-height: 1.45;
+      margin-left: 3px;
+    }
+    .cite:hover {
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border-color: var(--cobalt);
+      text-decoration: none;
+    }
+
+    /* Modern Booktabs Tables */
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+      margin: 22px 0 26px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      line-height: 1.6;
+      border-top: 2px solid var(--ink-black);
+      border-bottom: 2px solid var(--ink-black);
+    }
+    thead th {
+      text-align: left;
+      vertical-align: bottom;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: var(--ink-black);
+      border-bottom: 1px solid var(--ink-black);
+    }
+    tbody td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-variant-numeric: tabular-nums;
+    }
+    tbody tr { transition: background-color 0.12s; }
+    tbody tr:hover { background-color: var(--bg-slate); }
+    tbody tr:last-child td { border-bottom: none; }
+    th:first-child, td:first-child { padding-left: 4px; }
+    th:last-child, td:last-child { padding-right: 4px; }
+
+    /* Display Equations */
+    .equation {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 18px 52px;
+      margin: 22px 0;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      font-size: 1.15em;
+      break-inside: avoid;
+    }
+    .equation::after {
+      content: attr(data-eq);
+      position: absolute;
+      right: 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    math { font-family: var(--font-math); }
+
+    /* ==========================================================================
+       HERO COVER — ARCHITECTURAL GRID & 2-COLUMN SPLIT
+       ========================================================================== */
+    .hero-section {
+      background-color: var(--bg-white);
+      background-image: radial-gradient(#D4D4D8 1px, transparent 1px);
+      background-size: 24px 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 56px 0 64px;
+    }
+    .hero-top-rule {
+      border-top: 4px solid var(--ink-black);
+      padding-top: 24px;
+      margin-bottom: 40px;
+    }
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cobalt-bright);
+      margin-bottom: 14px;
+      display: inline-block;
+      background: var(--bg-white);
+      padding: 2px 8px;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      border-radius: 4px;
+    }
+    .hero-title {
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      color: var(--ink-black);
+      margin: 0 0 16px;
+      max-width: 960px;
+    }
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      line-height: 1.45;
+      color: var(--ink-slate);
+      margin: 0;
+    }
+    .hero-subtitle em { font-style: italic; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: start;
+    }
+    .hero-prose {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 24px 26px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+    }
+    .hero-prose p:first-child { margin-top: 0; }
+    .hero-prose p:last-child { margin-bottom: 0; }
+
+    /* 5 Foundational Questions Architectural Cards (CSS Counters preserve 100% verbatim text) */
+    .q-cards {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      counter-reset: qcard;
+    }
+    .q-cards li {
+      counter-increment: qcard;
+      position: relative;
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--cobalt-bright);
+      border-radius: 8px;
+      padding: 13px 16px 13px 54px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .q-cards li:hover {
+      transform: translateX(3px);
+      border-color: var(--ink-black);
+      border-left-color: var(--teal);
+    }
+    .q-cards li::before {
+      content: "Q" counter(qcard);
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cobalt-bright);
+      background: var(--cobalt-soft);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* ==========================================================================
+       SECTION SPACING & SECTION 1 (12 CONCEPTS PRIORITY MATRIX)
+       ========================================================================== */
+    .light-section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .matrix-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .rankhead {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+    .rankhead small {
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .filter-group {
+      display: flex;
+      gap: 6px;
+    }
+    .filter-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-slate);
+      background: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-pill:hover { border-color: var(--ink-black); color: var(--ink-black); }
+    .filter-pill.active {
+      background: var(--ink-black);
+      color: #FFFFFF;
+      border-color: var(--ink-black);
+    }
+
+    .ranking-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .rank {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+    }
+    .rank:hover {
+      border-color: var(--cobalt-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(9, 9, 11, 0.06);
+    }
+    .rank.hidden-card { display: none; }
+    .num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cobalt-bright);
+      background: var(--cobalt-soft);
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+    .ranktext { flex: 1; min-width: 0; line-height: 1.4; }
+    .ranktext strong { display: block; font-size: 15px; color: var(--ink-black); }
+    .ranktext small { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+    .ticks { display: flex; gap: 3px; flex: none; }
+    .ticks i {
+      width: 8px;
+      height: 18px;
+      border-radius: 2px;
+      background: #E4E4E7;
+    }
+    .ticks i.on { background: var(--teal); }
+
+    /* ==========================================================================
+       SECTION 2: ASYMMETRIC EDITORIAL SPLIT FOR CONCEPTS 01–12
+       ========================================================================== */
+    .concept-article {
+      padding: 48px 0 56px;
+      border-bottom: 1px solid var(--border-hairline);
+      scroll-margin-top: 72px;
+      transition: background-color 0.4s ease;
+    }
+    .concept-article:last-of-type { border-bottom: none; padding-bottom: 12px; }
+
+    @keyframes flashAccent {
+      0% { background-color: rgba(37, 99, 235, 0.07); }
+      100% { background-color: transparent; }
+    }
+    .concept-flash { animation: flashAccent 1.4s ease-out; }
+
+    .concept-header-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .concept-giant-num {
+      font-family: var(--font-mono);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--cobalt-bright);
+      letter-spacing: -0.04em;
+      flex: none;
+      padding-top: 2px;
+    }
+    .concept-title-wrap { flex: 1; min-width: 0; }
+    .concept-title-wrap h3 { margin: 0 0 8px; }
+    .field {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-slate);
+      background: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 3px 11px;
+    }
+
+    .concept-split {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    /* Sticky Left Reference Rail */
+    .ref-rail {
+      position: sticky;
+      top: 80px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--ink-black);
+      border-radius: 8px;
+      padding: 18px 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .ref-rail p { margin: 8px 0; color: var(--ink-slate); }
+    .ref-rail p:first-child {
+      margin-top: 0;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-black);
+    }
+    .ref-rail p:last-child { margin-bottom: 0; }
+    .ref-rail a { font-weight: 600; }
+
+    /* Right Main Reading Column */
+    .concept-body > p:first-child { margin-top: 0; }
+
+    /* Elevated White Figure Plates */
+    .diagram {
+      position: relative;
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 20px 22px 18px;
+      margin: 24px 0;
+      box-shadow: 0 4px 16px rgba(9, 9, 11, 0.05);
+      break-inside: avoid;
+    }
+    .fig-badge {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      background: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+    .diagram svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      font-family: var(--font-sans);
+      color: var(--ink-black);
+      margin-top: 8px;
+    }
+    .diagram figcaption {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+      color: var(--ink-slate);
+      line-height: 1.58;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      color: var(--ink-slate);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .legend span { display: flex; align-items: center; gap: 6px; }
+    .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* APRL Extension Highlight Box */
+    .aprl-extension {
+      margin-top: 26px;
+      padding: 20px 22px;
+      background: linear-gradient(180deg, rgba(13, 148, 136, 0.045) 0%, rgba(248, 250, 252, 0.8) 100%);
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      border-left: 4px solid var(--teal);
+      border-radius: 0 10px 10px 0;
+    }
+    .aprl-extension > p:first-child {
+      margin-top: 0;
+      font-size: 15.5px;
+      color: var(--ink-black);
+    }
+    .aprl-extension > p:last-child,
+    .aprl-extension > ul:last-child { margin-bottom: 0; }
+
+    blockquote {
+      border-left: 3px solid var(--cobalt-bright);
+      background: var(--bg-white);
+      margin: 16px 0;
+      padding: 12px 18px;
+      border-radius: 0 6px 6px 0;
+      color: var(--ink-black);
+    }
+    blockquote p { margin: 6px 0; }
+
+    /* Section 3 Highlight */
+    .prism-callout {
+      margin-top: 24px;
+      padding: 18px 22px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--cobalt-bright);
+      border-radius: 0 8px 8px 0;
+    }
+    .prism-callout p { margin: 0; }
+
+    /* ==========================================================================
+       FULL-BLEED DARK BREAKS (SECTION 4 & SECTION 8)
+       ========================================================================== */
+    .dark-band {
+      background-color: var(--bg-dark);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--ink-light);
+      padding: 84px 0;
+    }
+    .dark-band h2 {
+      color: #FFFFFF;
+      border-top-color: rgba(255, 255, 255, 0.28);
+    }
+    .dark-band h3 { color: #FFFFFF; }
+    .dark-band p { color: #E4E4E7; }
+    .dark-band strong { color: #FFFFFF; }
+    .dark-band a { color: #60A5FA; text-decoration-color: rgba(96, 165, 250, 0.4); }
+
+    /* Section 4: 3-Generation Executive Architecture */
+    .framework {
+      margin: 28px 0 36px;
+      padding: 28px;
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      break-inside: avoid;
+    }
+    .generation {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 18px 20px;
+      gap: 4px;
+    }
+    .generation small {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-light-muted);
+    }
+    .generation span {
+      font-size: 14px;
+      color: #D4D4D8;
+    }
+    .gtitle {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .down {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      color: var(--teal);
+      text-align: center;
+      line-height: 1.45;
+    }
+    .generation.proposed {
+      background: linear-gradient(180deg, rgba(13, 148, 136, 0.14) 0%, rgba(29, 78, 216, 0.12) 100%);
+      border: 1.5px solid rgba(13, 148, 136, 0.75);
+      box-shadow: 0 0 32px rgba(13, 148, 136, 0.16);
+      padding: 24px 22px;
+    }
+    .generation.proposed > small:first-child {
+      color: #2DD4BF;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .ggrid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      margin-top: 14px;
+    }
+    .ggrid div {
+      display: flex;
+      flex-direction: column;
+      padding: 11px 14px;
+      text-align: left;
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+    }
+    .ggrid strong { font-size: 14px; color: #FFFFFF; }
+    .ggrid small { color: #A1A1AA; margin-top: 2px; }
+
+    .dark-band .equation {
+      background: var(--bg-dark-card);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: #FFFFFF;
+    }
+    .dark-band .equation::after { color: #2DD4BF; }
+
+    .dark-band table {
+      border-top: 2px solid rgba(255, 255, 255, 0.35);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+    }
+    .dark-band thead th {
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .dark-band tbody td {
+      color: #E4E4E7;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .dark-band tbody tr:hover { background-color: rgba(255, 255, 255, 0.04); }
+
+    /* ==========================================================================
+       SECTION 5: 4-COLUMN HORIZONTAL STEPPED TIMELINE ROADMAP
+       ========================================================================== */
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0 8px;
+      position: relative;
+    }
+    .milestone {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-top: 4px solid var(--cobalt-bright);
+      border-radius: 10px;
+      padding: 20px 18px;
+      break-inside: avoid;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .milestone:nth-child(2) { border-top-color: #1D4ED8; }
+    .milestone:nth-child(3) { border-top-color: #0F766E; }
+    .milestone:nth-child(4) { border-top-color: #0D9488; }
+    .milestone:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(9, 9, 11, 0.06);
+    }
+    .years {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .years strong {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+    .years small {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .milestone-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .milestone-body > strong {
+      font-size: 1.02rem;
+      line-height: 1.35;
+      color: var(--ink-black);
+    }
+    .milestone-body p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-slate);
+      margin: 10px 0 16px;
+      flex: 1;
+    }
+    .milestone-body small {
+      display: block;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-black);
+      background: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 9px 11px;
+    }
+
+    /* ==========================================================================
+       SECTION 6: FEASIBILITY PILLS
+       ========================================================================== */
+    .feas-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .feas-very-high { background: rgba(13, 148, 136, 0.14); color: #0F766E; }
+    .feas-high { background: rgba(37, 99, 235, 0.11); color: #1D4ED8; }
+    .feas-mid { background: rgba(217, 119, 6, 0.12); color: #B45309; }
+
+    /* ==========================================================================
+       SECTION 7: PRIORITY READING LIST CHECKLIST
+       ========================================================================== */
+    .checklist {
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin: 24px 0;
+      box-shadow: 0 4px 16px rgba(9, 9, 11, 0.04);
+      break-inside: avoid;
+    }
+    .checkhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .checkhead strong { font-size: 1.1rem; }
+    .checkhead small {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cobalt-bright);
+      font-variant-numeric: tabular-nums;
+    }
+    .progress {
+      height: 7px;
+      background: #E4E4E7;
+      border-radius: 999px;
+      margin: 14px 0 12px;
+      overflow: hidden;
+    }
+    #bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cobalt-bright), var(--teal));
+      width: 0;
+      transition: width 0.2s ease;
+    }
+    .checkrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .checkrow:last-child { border-bottom: none; padding-bottom: 2px; }
+    .checkrow label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      cursor: pointer;
+    }
+    .checkrow label span { display: flex; flex-direction: column; }
+    .checkrow label small { font-size: 13px; color: var(--ink-muted); }
+    .checkrow input {
+      accent-color: var(--teal);
+      width: 18px;
+      height: 18px;
+      flex: none;
+      cursor: pointer;
+    }
+    .checkrow input:checked + span {
+      opacity: 0.48;
+      text-decoration: line-through;
+    }
+    .external {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-slate);
+      background: var(--bg-slate);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .external:hover {
+      background: var(--ink-black);
+      border-color: var(--ink-black);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       SECTION 8: DARK FINALE & MONUMENTAL PULL-QUOTE
+       ========================================================================== */
+    .monumental-quote {
+      position: relative;
+      margin: 34px 0;
+      padding: 28px 32px;
+      background: var(--bg-dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+    .monumental-quote::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--cobalt-bright) 0%, var(--teal) 100%);
+    }
+    .monumental-quote p:first-child {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      line-height: 1.4;
+      color: #FFFFFF;
+      margin: 0 0 12px;
+    }
+    .monumental-quote p:last-child {
+      font-size: 1.05rem;
+      color: #2DD4BF;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .archive-note {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink-light-muted);
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       QUICK SEARCH MODAL ('/' OR CTRL+K)
+       ========================================================================== */
+    .search-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(9, 9, 11, 0.55);
+      backdrop-filter: blur(4px);
+      align-items: flex-start;
+      justify-content: center;
+      padding: 10vh 16px 24px;
+    }
+    .search-backdrop.open { display: flex; }
+    .search-dialog {
+      width: 100%;
+      max-width: 600px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--cobalt-bright);
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(9, 9, 11, 0.25);
+      overflow: hidden;
+    }
+    .search-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--ink-black);
+      background: transparent;
+    }
+    .search-results {
+      max-height: 55vh;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    .search-hit {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+    .search-hit:hover,
+    .search-hit.selected { background: var(--bg-slate); }
+    .search-hit-title { font-size: 13.5px; font-weight: 700; color: var(--ink-black); }
+    .search-hit-snippet { font-size: 12.5px; color: var(--ink-muted); line-height: 1.45; }
+    .search-empty { padding: 24px 12px; text-align: center; font-size: 13px; color: var(--ink-muted); }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .nav-pills { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .concept-split { grid-template-columns: 1fr; gap: 22px; }
+      .ref-rail { position: static; }
+      .roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ggrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .container, .top-nav-inner { padding: 0 16px; }
+      .kbd-tag { display: none; }
+      .ranking-grid { grid-template-columns: 1fr; }
+      .roadmap { grid-template-columns: 1fr; }
+      .ggrid { grid-template-columns: 1fr; }
+      .concept-header-bar { flex-direction: column; gap: 8px; }
+      .equation { padding: 14px 36px 14px 10px; font-size: 1em; }
+      .monumental-quote { padding: 22px 20px; }
+    }
+
+    /* ==========================================================================
+       PRINT / PDF EXCELLENCE (WHITE PAPER CONVERSION)
+       ========================================================================== */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #09090B !important;
+        font-size: 10.5pt;
+        line-height: 1.65;
+      }
+      .top-nav,
+      .filter-group,
+      .search-backdrop {
+        display: none !important;
+      }
+      .hero-section,
+      .light-section,
+      .dark-band {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #09090B !important;
+        padding: 18pt 0 !important;
+        border: none !important;
+      }
+      .dark-band h2, .dark-band h3, .dark-band p, .dark-band strong,
+      .dark-band td, .dark-band th, .gtitle, .ggrid strong, .monumental-quote p {
+        color: #09090B !important;
+      }
+      .dark-band .framework, .dark-band .generation, .dark-band .ggrid div,
+      .dark-band .equation, .monumental-quote {
+        background: #FFFFFF !important;
+        border: 1px solid #D4D4D8 !important;
+        box-shadow: none !important;
+      }
+      .concept-split { grid-template-columns: 1fr !important; gap: 12pt !important; }
+      .ref-rail { position: static !important; }
+      .roadmap { grid-template-columns: repeat(2, 1fr) !important; }
+      h2, h3 { break-after: avoid; }
+      .diagram, .framework, .ranking-grid, .milestone, .checklist,
+      .equation, table, blockquote, .ref-rail, .aprl-extension {
+        break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      a { color: #09090B !important; text-decoration: none; }
+      @page { margin: 16mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY FROSTED TOP BAR -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#sec-overview" class="brand-mark"><span class="brand-dot"></span>APRL · SPATIAL MEMORY</a>
+
+      <nav class="nav-pills" aria-label="주요 섹션 이동">
+        <a class="nav-pill active" href="#sec-overview">개요</a>
+        <a class="nav-pill" href="#sec-1">01–12 개념</a>
+        <a class="nav-pill" href="#sec-3">추가 개념</a>
+        <a class="nav-pill" href="#sec-4">패러다임</a>
+        <a class="nav-pill" href="#sec-5">로드맵</a>
+        <a class="nav-pill" href="#sec-6">연구 주제</a>
+        <a class="nav-pill" href="#sec-7">읽기 목록</a>
+        <a class="nav-pill" href="#sec-8">통찰</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-btn" onclick="openSearchModal()">검색 <span class="kbd-tag">/</span></button>
+        <button type="button" class="nav-btn" onclick="window.print()">인쇄 / PDF 저장</button>
+      </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scrollProgress" class="scroll-progress-fill"></div>
+    </div>
+  </header>
+
+  <main id="manifestoMain">
+
+    <!-- HERO COVER -->
+    <section id="sec-overview" class="hero-section">
+      <div class="container">
+        <div class="hero-top-rule">
+          <div class="hero-kicker">APRL LONG-HORIZON RESEARCH MANIFESTO</div>
+          <h1 class="hero-title">APRL 장기 연구방향을 위한 학제 간 지식 탐색</h1>
+          <p class="hero-subtitle"><em>Beyond Spatial Mapping: Toward a Science of Situated Spatial Memory</em></p>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-prose">
+            <p>APRL의 현재 Research Vision인 <strong>Persistent, Intent-Grounded, and Resilient Embodied Intelligence</strong>와 Research Statement인 <strong>Situated Spatial Intelligence</strong>를 출발점으로 삼았어. 현재 APRL은 공간 이해, 기억, 인간 의도, 행동, 결과 검증을 하나의 순환 구조로 연결하고 있어. <a class="cite" href="https://team-aprl.github.io/research.html" rel="noopener" target="_blank">Source</a></p>
+            <p>이 방향을 향후 5~15년간 발전시키려면 단순히 더 좋은 SLAM, 더 큰 VLM, 더 긴 context window를 연구하는 것보다 <strong>공간적 경험을 기억한다는 것이 근본적으로 무엇을 의미하는가</strong>를 연구해야 한다고 생각해.</p>
+            <p>특히 다음 다섯 가지 질문을 중심으로 다른 학문을 탐색했어.</p>
+            <p>여기서 비주류란 해당 학문에서도 반드시 비주류라는 뜻보다는, <strong>로보틱스의 주류 연구에서 아직 충분히 활용되지 않은 개념</strong>이라는 뜻이야. 오래된 연구라도 새로운 문제를 정의할 수 있다면 포함했어.</p>
+          </div>
+
+          <ul class="q-cards">
+            <li><strong>Ontology:</strong> 공간 기억은 근본적으로 무엇을 저장해야 하는가?</li>
+            <li><strong>Epistemology:</strong> 로봇은 자신이 기억하는 정보를 어떻게 신뢰할 수 있는가?</li>
+            <li><strong>Temporality:</strong> 시간이 지나 환경이 바뀌어도 동일한 장소라고 할 수 있는 조건은 무엇인가?</li>
+            <li><strong>Agency:</strong> 기억은 어떻게 미래 행동과 인간의 의도에 관여하는가?</li>
+            <li><strong>Ecology:</strong> 기억은 개별 로봇 내부에 존재해야 하는가, 아니면 환경과 사회 전체에 분산되어야 하는가?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 12 CONCEPTS PRIORITY MATRIX -->
+    <section id="sec-1" class="light-section">
+      <div class="container">
+        <h2>1. 가장 잠재력이 큰 연구 개념 12가지</h2>
+        <div class="matrix-controls">
+          <div class="rankhead"><span>우선순위</span><small>APRL 연구 파급력 기준의 정성적 평가</small></div>
+          <div class="filter-group" role="tablist" aria-label="우선순위 필터">
+            <button type="button" class="filter-pill active" onclick="filterConcepts('all', this)">전체 12</button>
+            <button type="button" class="filter-pill" onclick="filterConcepts('5', this)">핵심 5/5</button>
+            <button type="button" class="filter-pill" onclick="filterConcepts('4', this)">확장 4/5</button>
+          </div>
+        </div>
+
+        <div class="ranking ranking-grid">
+          <div class="rank" data-tier="5" onclick="jumpTo('concept-01')"><span class="num">01</span><div class="ranktext"><strong>Behaviour Settings</strong><small>생태심리학</small></div><div aria-label="5 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div class="rank" data-tier="5" onclick="jumpTo('concept-02')"><span class="num">02</span><div class="ranktext"><strong>Identity-Based Change</strong><small>지리정보과학</small></div><div aria-label="5 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div class="rank" data-tier="5" onclick="jumpTo('concept-03')"><span class="num">03</span><div class="ranktext"><strong>Ecological Memory &amp; Resilience Debt</strong><small>생태학</small></div><div aria-label="5 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div class="rank" data-tier="5" onclick="jumpTo('concept-04')"><span class="num">04</span><div class="ranktext"><strong>Recursive Event Memory</strong><small>인지과학</small></div><div aria-label="5 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div class="rank" data-tier="5" onclick="jumpTo('concept-05')"><span class="num">05</span><div class="ranktext"><strong>Epistemic Generationism</strong><small>기억철학</small></div><div aria-label="5 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div class="rank" data-tier="5" onclick="jumpTo('concept-06')"><span class="num">06</span><div class="ranktext"><strong>Archaeological Stratigraphy</strong><small>고고학</small></div><div aria-label="5 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div class="rank" data-tier="4" onclick="jumpTo('concept-07')"><span class="num">07</span><div class="ranktext"><strong>Archival Bond</strong><small>기록관리학</small></div><div aria-label="4 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+          <div class="rank" data-tier="4" onclick="jumpTo('concept-08')"><span class="num">08</span><div class="ranktext"><strong>Intention Offloading</strong><small>인지과학</small></div><div aria-label="4 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+          <div class="rank" data-tier="4" onclick="jumpTo('concept-09')"><span class="num">09</span><div class="ranktext"><strong>History-Enriched Objects</strong><small>정보 시각화·HCI</small></div><div aria-label="4 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+          <div class="rank" data-tier="4" onclick="jumpTo('concept-10')"><span class="num">10</span><div class="ranktext"><strong>Open Building</strong><small>건축학</small></div><div aria-label="4 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+          <div class="rank" data-tier="4" onclick="jumpTo('concept-11')"><span class="num">11</span><div class="ranktext"><strong>Distributed Situation Awareness</strong><small>인간공학</small></div><div aria-label="4 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+          <div class="rank" data-tier="4" onclick="jumpTo('concept-12')"><span class="num">12</span><div class="ranktext"><strong>Rational Adaptation of Memory</strong><small>인지심리학</small></div><div aria-label="4 out of 5" class="ticks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INDIVIDUAL CONCEPTS 01–12 -->
+    <section id="sec-2" class="light-section">
+      <div class="container">
+        <h2>2. 개별 연구의 핵심 내용과 APRL로의 확장</h2>
+
+        <!-- 01 -->
+        <article id="concept-01" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">01</div>
+            <div class="concept-title-wrap">
+              <h3>01. Behaviour Settings — 공간의 본질은 물체가 아니라 반복되는 행동이다</h3>
+              <div class="field">생태심리학 · 환경심리학 · 건축학</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 자료</strong></p>
+              <p><a href="https://doi.org/10.1098/rstb.2023.0283">Reclaiming behaviour settings: reviewing empirical applications of Barker’s behaviour settings theory</a> — Avram et al., <em>Philosophical Transactions of the Royal Society B</em>, 2024.</p>
+              <p><a href="https://doi.org/10.1098/rstb.2023.0285">A practitioner's field guide to the behaviour settings method</a> — Miranda Lucas, 2024.</p>
+            </aside>
+            <div class="concept-body">
+              <p>1950~1960년대 Roger Barker가 발전시킨 이론인데, 현대 심리학에서도 상당 부분 잊혀 있다가 2024년 영국 왕립학회의 특집호에서 재조명됐어.</p>
+              <p>Barker의 연구에서는 개인의 행동을 설명하는 데 개인적 특성보다 그 사람이 속한 장소·시간·활동의 조합이 중요했어. 공간을 물리적 형태만이 아니라 일정한 행동 패턴이 반복되는 환경으로 이해하는 거지. <a class="cite" href="https://doi.org/10.1098/rstb.2023.0283" rel="noopener" target="_blank">Source 1</a> <a class="cite" href="https://doi.org/10.1098/rstb.2023.0285" rel="noopener" target="_blank">Source 2</a></p>
+              <p>예를 들어, 같은 강의실이라도 시간에 따라 완전히 다른 공간이 돼.</p>
+              <div class="table-wrap"><table><thead><tr><th>시간</th><th>물리적 공간</th><th>Behaviour Setting</th></tr></thead><tbody><tr><td>오전 9시</td><td>강의실</td><td>강의 및 학습</td></tr><tr><td>오후 2시</td><td>동일한 강의실</td><td>연구 세미나</td></tr><tr><td>오후 6시</td><td>동일한 강의실</td><td>학생 동아리 활동</td></tr><tr><td>오후 11시</td><td>동일한 강의실</td><td>청소 및 시설 관리</td></tr></tbody></table></div>
+              <p>기존 3D Scene Graph는 네 경우를 거의 동일하게 표현할 수 있지만, 로봇에게 필요한 행동 규칙은 전혀 달라.</p>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Behavioural Scene Graph</strong></p>
+                <figure class="diagram">
+                  <span class="fig-badge">FIG. 01</span>
+                  <svg aria-label="물리적 공간 표현을 넘어 해당 장소에서 이루어지는 활동과 행동 규범까지 기억하는 구조." role="img" viewBox="0 0 330 195" xmlns="http://www.w3.org/2000/svg"><rect fill="#94a3b8" fill-opacity=".08" height="175" rx="8" stroke="#94a3b8" width="132" x="8" y="8"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="74" y="28">Physical Scene Graph</text><rect fill="#94a3b8" fill-opacity=".17" height="24" rx="4" stroke="#94a3b8" stroke-opacity=".6" width="90" x="29" y="39"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="74" y="55">Room</text><rect fill="#94a3b8" fill-opacity=".17" height="24" rx="4" stroke="#94a3b8" stroke-opacity=".6" width="90" x="29" y="71"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="74" y="87">Table</text><rect fill="#94a3b8" fill-opacity=".17" height="24" rx="4" stroke="#94a3b8" stroke-opacity=".6" width="90" x="29" y="103"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="74" y="119">Chair</text><rect fill="#94a3b8" fill-opacity=".17" height="24" rx="4" stroke="#94a3b8" stroke-opacity=".6" width="90" x="29" y="135"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="74" y="151">Door</text><path d="M146 95 L174 95 M168 90 L174 95 L168 100" fill="none" stroke="currentColor" stroke-width="1.5"></path><rect fill="#0d9488" fill-opacity=".07" height="175" rx="8" stroke="#0d9488" width="142" x="180" y="8"></rect><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="251" y="28">Behavioural Scene Graph</text><rect fill="#0d9488" fill-opacity=".13" height="24" rx="4" stroke="#0d9488" stroke-opacity=".65" width="122" x="190" y="39"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="251" y="55">Activity</text><rect fill="#0d9488" fill-opacity=".13" height="24" rx="4" stroke="#0d9488" stroke-opacity=".65" width="122" x="190" y="71"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="251" y="87">Social norms</text><rect fill="#0d9488" fill-opacity=".13" height="24" rx="4" stroke="#0d9488" stroke-opacity=".65" width="122" x="190" y="103"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="251" y="119">Temporal routine</text><rect fill="#0d9488" fill-opacity=".13" height="24" rx="4" stroke="#0d9488" stroke-opacity=".65" width="122" x="190" y="135"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="251" y="151">Access &amp; permissions</text></svg>
+                  <figcaption>물리적 공간 표현을 넘어 해당 장소에서 이루어지는 활동과 행동 규범까지 기억하는 구조.</figcaption>
+                </figure>
+                <p>APRL의 AIMS(암묵적 인간 지시 이해를 위한 메모리 증강 공간지능)나 인간 중심 공생형 Embodied AI 연구에서 다루는 human intent, social navigation, lifelong memory를 하나의 새로운 표현 체계로 결합할 수 있어.</p>
+                <p>논문으로 발전시킨다면 <em>Beyond Objects: Behaviour Settings as the Fundamental Units of Robot Spatial Memory</em> 같은 연구가 가능해.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article id="concept-02" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">02</div>
+            <div class="concept-title-wrap">
+              <h3>02. Identity-Based Change — 물체와 장소의 정체성은 그 형상과 별개다</h3>
+              <div class="field">지리학 · 시공간 정보과학</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 논문</strong></p>
+              <p><a href="https://doi.org/10.1080/136588100240813">Identity-based change: a foundation for spatio-temporal knowledge representation</a> — Kathleen Hornsby and Max J. Egenhofer, <em>International Journal of Geographical Information Science</em>, 2000.</p>
+            </aside>
+            <div class="concept-body">
+              <p>이번 탐색에서 기존 SLAM 연구와 가장 직접적으로 연결되는 오래된 논문 중 하나야.</p>
+              <p>이 연구는 객체의 속성이나 구조와 객체의 정체성(identity)을 구분하고, 객체의 존재와 비존재 상태를 중심으로 변화의 의미를 정의해. <a class="cite" href="https://doi.org/10.1080/136588100240813" rel="noopener" target="_blank">Source</a></p>
+              <p>가령 다음과 같은 질문이 가능해.</p>
+              <div class="table-wrap"><table><thead><tr><th>변화</th><th>정체성에 관한 질문</th></tr></thead><tbody><tr><td>의자를 다른 위치로 이동</td><td>동일한 객체인가?</td></tr><tr><td>의자를 동일한 모델로 교체</td><td>외형은 같지만 다른 객체인가?</td></tr><tr><td>연구실 전체를 리모델링</td><td>동일한 장소인가?</td></tr><tr><td>연구실이 다른 건물로 이전</td><td>기존 연구실의 정체성은 어디에 남는가?</td></tr><tr><td>창고를 회의실로 개조</td><td>물리적으로 같지만 기능적으로 다른 장소인가?</td></tr></tbody></table></div>
+              <p>기존 change detection에서는 주로 관측된 차이를 검출하지만, 이 연구의 핵심은 <strong>무엇이 변화 속에서도 동일성을 유지하는가</strong>야.</p>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Identity-Preserving Spatial Memory</strong></p>
+                <div class="equation" data-eq="(1)"><math display="block"><mrow><mi mathvariant="normal">Identity</mi><mo>(</mo><mi>o</mi><mo>)</mo><mo>≠</mo><mi mathvariant="normal">Geometry</mi><mo>(</mo><mi>o</mi><mo>)</mo><mo>≠</mo><mi mathvariant="normal">Function</mi><mo>(</mo><mi>o</mi><mo>)</mo></mrow></math></div>
+                <p>이 세 요소를 분리해서 추론하는 lifelong SLAM을 연구할 수 있어. 단순한 geometric change를 넘어 identity-level change를 정의하는 공간 기억 연구에서 상당히 중요한 참고문헌이 될 수 있어.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article id="concept-03" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">03</div>
+            <div class="concept-title-wrap">
+              <h3>03. Ecological Memory — 기억의 진정한 가치는 위기에서 드러난다</h3>
+              <div class="field">생태학 · 복잡계 과학 · 회복탄력성</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 논문</strong></p>
+              <p><a href="https://doi.org/10.1002/fee.1311">Changing disturbance regimes, ecological memory, and forest resilience</a> — Johnstone et al., <em>Frontiers in Ecology and the Environment</em>, 2016.</p>
+              <p><a href="https://doi.org/10.1111/1745-5871.12683">Social-ecological memory: From concepts and methods to applications</a> — 2024년 온라인 공개.</p>
+            </aside>
+            <div class="concept-body">
+              <p>생태계는 산불이나 홍수를 겪고도 회복하는데, 과거의 경험이 두 종류의 유산으로 남아 있기 때문이야.</p>
+              <ul><li><strong>Information legacy:</strong> 과거 환경에 적응하면서 형성된 생물학적 특성.</li><li><strong>Material legacy:</strong> 씨앗, 토양, 영양분처럼 환경에 실제로 남은 흔적.</li></ul>
+              <p>특히 흥미로운 개념은 <strong>Resilience Debt(회복탄력성 부채)</strong>야. 평상시에는 생태계가 정상적으로 작동하더라도, 회복에 필요한 유산이 점차 소실되고 있다면 미래의 교란이 발생했을 때 문제가 드러날 수 있다는 것이지. <a class="cite" href="https://doi.org/10.1002/fee.1311" rel="noopener" target="_blank">Source 1</a> <a class="cite" href="https://doi.org/10.1111/1745-5871.12683" rel="noopener" target="_blank">Source 2</a></p>
+              <figure class="diagram">
+                <span class="fig-badge">FIG. 02</span>
+                <svg aria-label="개념도: 평상시 성능이 동일한 두 로봇도 교란 이후의 회복 능력은 다를 수 있음. 실측 데이터는 아님." role="img" viewBox="0 0 330 180" xmlns="http://www.w3.org/2000/svg"><path d="M34 15 V145 H318" fill="none" stroke="currentColor" stroke-opacity=".5"></path><rect fill="#dc2626" fill-opacity=".08" height="128" width="29" x="178" y="17"></rect><path d="M34 39 L155 39 Q174 39 185 116 Q199 130 214 86 T275 40 L315 39" fill="none" stroke="#0d9488" stroke-width="2.8"></path><path d="M34 39 L155 39 Q175 39 185 116 Q202 137 223 130 T315 119" fill="none" stroke="#dc762b" stroke-dasharray="6 3" stroke-width="2.8"></path><text fill="currentColor" font-size="10" text-anchor="middle" x="101" y="30">Similar normal performance</text><text fill="currentColor" font-size="10" text-anchor="middle" x="192" y="12">Disturbance</text><text fill="#0d9488" font-size="10" text-anchor="end" x="310" y="32">Recovery</text><text fill="#dc762b" font-size="10" text-anchor="end" x="312" y="109">Resilience debt</text><text fill="currentColor" font-size="10" text-anchor="middle" x="175" y="166">Time</text><text fill="currentColor" font-size="10" text-anchor="middle" transform="translate(12 90) rotate(-90)">Task capability</text></svg>
+                <figcaption>개념도: 평상시 성능이 동일한 두 로봇도 교란 이후의 회복 능력은 다를 수 있음. 실측 데이터는 아님.</figcaption>
+              </figure>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Memory-Induced Resilience</strong></p>
+                <p>현재 navigation benchmark에서는 주로 정상 상황의 Success Rate를 측정하지만, 정말 좋은 memory system이라면 다음 상황에서 효과가 드러나야 해.</p>
+                <ul><li>주요 통로가 폐쇄됐을 때 과거에 경험한 대체 경로 활용</li><li>센서가 고장 났을 때 다른 감각의 기억 활용</li><li>기존 semantic map이 잘못됐을 때 과거의 행동 경험으로 복구</li><li>익숙했던 장소가 크게 바뀌었을 때 새로운 환경에 재적응</li></ul>
+                <p>이 개념을 APRL의 <strong>Persistent + Resilient</strong>를 연결하는 핵심 연구축으로 삼을 만해.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article id="concept-04" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">04</div>
+            <div class="concept-title-wrap">
+              <h3>04. Recursive Event Memory — 새로운 기억은 과거의 기억을 덮어쓰지 않는다</h3>
+              <div class="field">인지과학 · 사건 기억 이론</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 논문</strong></p>
+              <p><a href="https://doi.org/10.1016/j.tics.2024.11.008">Memory updating and the structure of event representations</a> — Christopher Wahlheim and Jeffrey Zacks, <em>Trends in Cognitive Sciences</em>, 2025.</p>
+            </aside>
+            <div class="concept-body">
+              <p>기존 기억 갱신 연구에서는 오래된 정보의 접근성을 감소시키거나 새로운 정보와 구별하는 메커니즘을 많이 다뤄왔어.</p>
+              <p>이 논문은 다른 관점을 제안해. 새로운 사건을 경험할 때 과거 사건을 인출하고, 그 인출 경험 자체를 새로운 기억에 통합한다는 거야. 이러한 기억을 <strong>Recursive Representation</strong>이라고 설명해. <a class="cite" href="https://doi.org/10.1016/j.tics.2024.11.008" rel="noopener" target="_blank">Source</a></p>
+              <figure class="diagram">
+                <span class="fig-badge">FIG. 03</span>
+                <svg aria-label="원 논문의 개념을 공간 기억 갱신 방식으로 재해석한 도식." role="img" viewBox="0 0 330 170" xmlns="http://www.w3.org/2000/svg"><text fill="currentColor" font-size="11" font-weight="600" x="9" y="14">Conventional Memory Updating</text><rect fill="#94a3b8" fill-opacity=".15" height="35" rx="5" stroke="#94a3b8" width="85" x="9" y="25"></rect><text fill="currentColor" font-size="11" text-anchor="middle" x="51.5" y="47">State A</text><rect fill="#94a3b8" fill-opacity=".15" height="35" rx="5" stroke="#94a3b8" width="85" x="121" y="25"></rect><text fill="currentColor" font-size="11" text-anchor="middle" x="163.5" y="47">State B</text><rect fill="#94a3b8" fill-opacity=".15" height="35" rx="5" stroke="#94a3b8" width="85" x="233" y="25"></rect><text fill="currentColor" font-size="11" text-anchor="middle" x="275.5" y="47">State C</text><path d="M98 42 H116 M111 37 L116 42 L111 47 M210 42 H228 M223 37 L228 42 L223 47" fill="none" stroke="currentColor"></path><path d="M8 77 H321" stroke="currentColor" stroke-opacity=".15"></path><text fill="currentColor" font-size="11" font-weight="600" x="9" y="95">Recursive Event Memory</text><rect fill="#94a3b8" fill-opacity=".13" height="51" rx="5" stroke="#94a3b8" width="65" x="9" y="106"></rect><text fill="currentColor" font-size="11" text-anchor="middle" x="41" y="135">A</text><rect fill="#0d9488" fill-opacity=".08" height="51" rx="5" stroke="#0d9488" width="94" x="99" y="106"></rect><rect fill="#94a3b8" fill-opacity=".18" height="35" rx="3" stroke="#94a3b8" width="29" x="106" y="114"></rect><text fill="currentColor" font-size="11" text-anchor="middle" x="120" y="135">A</text><text fill="currentColor" font-size="11" text-anchor="middle" x="162" y="135">ΔAB</text><rect fill="#0d9488" fill-opacity=".08" height="51" rx="5" stroke="#0d9488" width="106" x="216" y="106"></rect><rect fill="#0d9488" fill-opacity=".15" height="35" rx="3" stroke="#0d9488" width="48" x="222" y="114"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="246" y="135">A, ΔAB</text><text fill="currentColor" font-size="11" text-anchor="middle" x="294" y="135">ΔBC</text><path d="M77 131 H95 M90 126 L95 131 L90 136 M196 131 H212 M207 126 L212 131 L207 136" fill="none" stroke="currentColor"></path></svg>
+                <figcaption>원 논문의 개념을 공간 기억 갱신 방식으로 재해석한 도식.</figcaption>
+              </figure>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Recursive Spatial Memory</strong></p>
+                <p>로봇은 단순히 현재 문이 닫혀 있다는 사실뿐 아니라, 이전에는 열려 있었고 특정 사건 이후 닫혔다는 관계까지 기억해야 해.</p>
+                <p>기억해야 할 기본 단위가 scene snapshot이 아니라 <strong>과거 경험과 현재 경험 사이의 관계</strong>가 되는 것이지.</p>
+                <p>실제 환경에서는 최종 상태만으로는 중간에 어떤 변화가 거쳐 왔는지 복원되지 않을 수 있기 때문에, 누적된 변화의 맥락과 전이 과정을 함께 보존하는 기억 구조를 다뤄야 해.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article id="concept-05" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">05</div>
+            <div class="concept-title-wrap">
+              <h3>05. Epistemic Generationism — 기억 자체가 새로운 지식의 원천이 될 수 있는가?</h3>
+              <div class="field">기억철학 · 인식론</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 논문</strong></p>
+              <p><a href="https://doi.org/10.1007/s44204-025-00292-w">A preservation/generation distinction about memory</a> — Kengo Miyazono and Uku Tooming, <em>Asian Journal of Philosophy</em>, 2025.</p>
+            </aside>
+            <div class="concept-body">
+              <p>기억철학에는 다음과 같은 논쟁이 있어.</p>
+              <div class="table-wrap"><table><thead><tr><th>철학적 입장</th><th>기억의 역할</th></tr></thead><tbody><tr><td>Preservationism</td><td>과거에 확보했던 지식의 정당화 근거를 보존</td></tr><tr><td>Generationism</td><td>과거에는 없었던 새로운 인식론적 정당화를 생성할 수 있음</td></tr></tbody></table></div>
+              <p>이 논문은 두 입장을 엄밀하게 구분하기 위한 철학적 정의를 제시해. <a class="cite" href="https://doi.org/10.1007/s44204-025-00292-w" rel="noopener" target="_blank">Source</a></p>
+              <p>이걸 로봇에 적용하면 상당히 재미있어져.</p>
+              <p>로봇이 과거 100일 동안의 관측을 저장했는데, 101일째 과거의 경험들을 종합해 특정 통로가 매주 금요일에 폐쇄된다는 사실을 처음 알아냈다고 해보자.</p>
+              <p>로봇은 새로운 센서 관측 없이도 새로운 지식을 획득한 셈이야.</p>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Epistemically Productive Spatial Memory</strong></p>
+                <p>기억의 성능을 retrieval accuracy로만 평가하지 않고, 기억을 통해 생성할 수 있는 검증 가능한 새로운 공간 지식의 양과 질로 평가하는 거야.</p>
+                <p>관련해서 함께 읽을 만한 고전은 <a href="https://doi.org/10.1037/0033-2909.114.1.3">Source monitoring</a> — Johnson et al., 1993이야. 기억의 출처를 판단하는 인지적 메커니즘을 다뤄. <a class="cite" href="https://doi.org/10.1037/0033-2909.114.1.3" rel="noopener" target="_blank">Source</a></p>
+                <p>장기적으로 로봇은 직접 관측한 사실, 다른 로봇에게 전달받은 정보, 자신의 추론 결과, 생성 모델이 예측한 가설을 구분해서 기억해야 해. 그렇지 않으면 장기 기억에 축적된 hallucination이 이후 행동의 근거가 될 수 있어.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article id="concept-06" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">06</div>
+            <div class="concept-title-wrap">
+              <h3>06. Archaeological Stratigraphy — 로봇은 공간의 고고학자가 되어야 한다</h3>
+              <div class="field">고고학 · 역사학 · 시간 관계 추론</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 자료</strong></p>
+              <p><a href="https://ads22intarch0.york.ac.uk/journal/issue55/8/index.html">The Matrix: Connecting Time and Space in Archaeological Stratigraphic Records and Archives</a> — <em>Internet Archaeology</em>, 2020.</p>
+              <p><a href="https://ads22intarch0.york.ac.uk/journal/issue61/2/full-text.html">Stratigraphic Analysis and The Matrix</a> — <em>Internet Archaeology</em>, 2022.</p>
+            </aside>
+            <div class="concept-body">
+              <p>고고학에는 <strong>Harris Matrix</strong>라는 개념이 있어. 유적에서 관측되는 여러 층과 구조물의 관계를 바탕으로 사건의 상대적인 시간 순서를 복원하는 방법이야.</p>
+              <p>정확한 날짜를 알지 못하더라도 어떤 사건이 다른 사건보다 먼저 발생했는지를 추론할 수 있어. 최근 연구에서는 이를 4D 시공간 관계 및 Allen's temporal relations와 연결하고 있어. <a class="cite" href="https://ads22intarch0.york.ac.uk/journal/issue55/8/index.html" rel="noopener" target="_blank">Source 1</a> <a class="cite" href="https://ads22intarch0.york.ac.uk/journal/issue61/2/full-text.html" rel="noopener" target="_blank">Source 2</a></p>
+              <figure class="diagram">
+                <span class="fig-badge">FIG. 04</span>
+                <svg aria-label="관측된 물리적 증거가 사건 순서를 뒷받침하는 경우의 개념도. 실제로는 복수의 가능한 사건 이력을 유지해야 할 수 있음." role="img" viewBox="0 0 330 205" xmlns="http://www.w3.org/2000/svg"><text fill="currentColor" font-size="10" font-weight="600" x="7" y="15">Observed Evidence</text><rect fill="#94a3b8" fill-opacity=".18" height="43" rx="3" stroke="#94a3b8" width="137" x="9" y="25"></rect><text fill="currentColor" font-size="11" text-anchor="middle" x="77" y="44">New wall</text><rect fill="#a16207" fill-opacity=".18" height="43" rx="3" stroke="#a16207" stroke-opacity=".6" width="137" x="9" y="72"></rect><text fill="currentColor" font-size="11" text-anchor="middle" x="77" y="97">Repaired floor</text><rect fill="#64748b" fill-opacity=".2" height="43" rx="3" stroke="#64748b" width="137" x="9" y="119"></rect><text fill="currentColor" font-size="11" text-anchor="middle" x="77" y="144">Old foundation</text><path d="M153 94 H174 M168 89 L174 94 L168 99" fill="none" stroke="currentColor"></path><text fill="currentColor" font-size="10" font-weight="600" text-anchor="middle" x="252" y="15">Temporal Event Graph</text><rect fill="#0d9488" fill-opacity=".09" height="31" rx="5" stroke="#0d9488" stroke-opacity=".8" width="137" x="184" y="25"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="252" y="44">Wall construction</text><rect fill="#0d9488" fill-opacity=".09" height="31" rx="5" stroke="#0d9488" stroke-opacity=".8" width="137" x="184" y="89"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="252" y="108">Floor repair</text><rect fill="#0d9488" fill-opacity=".09" height="31" rx="5" stroke="#0d9488" stroke-opacity=".8" width="137" x="184" y="153"></rect><text fill="currentColor" font-size="10" text-anchor="middle" x="252" y="172">Foundation built</text><path d="M252 87 V60 M247 65 L252 60 L257 65" fill="none" stroke="currentColor"></path><path d="M252 151 V124 M247 129 L252 124 L257 129" fill="none" stroke="currentColor"></path><text fill="currentColor" font-size="9" text-anchor="middle" x="251" y="197">Relative chronology, if supported</text></svg>
+                <figcaption>관측된 물리적 증거가 사건 순서를 뒷받침하는 경우의 개념도. 실제로는 복수의 가능한 사건 이력을 유지해야 할 수 있음.</figcaption>
+              </figure>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Spatial Archaeology for Robots</strong></p>
+                <p>대부분의 로봇은 자신이 관측한 경험만 시간순으로 저장해. 하지만 실제 로봇은 24시간 모든 공간을 관측할 수 없어.</p>
+                <p>한 달 만에 공사 현장에 돌아왔을 때 여러 변화가 발생했다면, 현재 공간에 남은 흔적으로 자신이 관측하지 못한 사건을 추론하는 능력이 필요해.</p>
+                <p>이건 기존 change detection을 넘어서는 <strong>Unobserved Event Reconstruction</strong> 문제야. 장기간에 걸쳐 구조와 배치가 지속적으로 변하는 실제 동적 환경의 장기 로봇 운영에 적용하기 좋아.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 -->
+        <article id="concept-07" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">07</div>
+            <div class="concept-title-wrap">
+              <h3>07. Archival Bond — 기억의 의미는 개별 데이터가 아니라 데이터 사이의 관계에 있다</h3>
+              <div class="field">기록관리학 · 정보과학</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 논문</strong></p>
+              <p><a href="https://doi.org/10.1023/A:1009025127463">The Archival Bond</a> — Luciana Duranti, 1997.</p>
+              <p><a href="https://doi.org/10.1515/pdtc-2023-0004">From the Archival Bond to the Informational Bond</a> — Pacheco and Silva, 2023.</p>
+            </aside>
+            <div class="concept-body">
+              <p>기록관리학에서는 하나의 문서가 독립적으로 의미를 가지는 것이 아니라, 해당 문서를 생성한 활동 및 다른 기록과의 관계 속에서 의미를 가진다고 봐. <a class="cite" href="https://doi.org/10.1023/A:1009025127463" rel="noopener" target="_blank">Source 1</a> <a class="cite" href="https://doi.org/10.1515/pdtc-2023-0004" rel="noopener" target="_blank">Source 2</a></p>
+              <p>예를 들어 로봇의 메모리에 다음 이미지가 저장돼 있다고 해보자.</p>
+              <ul><li>복도 사진</li><li>닫힌 문 사진</li><li>사람과 대화한 사진</li></ul>
+              <p>이미지 단위로 저장하면 각각 독립적인 기억이지만, 실제로는 사람이 통행을 제한한다는 안내를 받고 문 앞에서 되돌아온 하나의 사건일 수 있어.</p>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Relational Experience Memory</strong></p>
+                <p>기존 vector database의 similarity-based retrieval을 넘어 경험을 생성한 임무, 의도, 인과관계, 다른 경험과의 연결을 보존하는 memory representation이야.</p>
+                <p>여기서 중요한 연구 문제는 기억을 압축하거나 삭제하더라도 어떤 관계는 반드시 남겨야 하는지를 정의하는 것이지.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 08 -->
+        <article id="concept-08" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">08</div>
+            <div class="concept-title-wrap">
+              <h3>08. Intention Offloading — 기억은 과거를 위해서가 아니라 미래의 행동을 위해 존재한다</h3>
+              <div class="field">인지과학 · Prospective Memory</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 논문</strong></p>
+              <p><a href="https://doi.org/10.3758/s13423-022-02139-4">Outsourcing Memory to External Tools: A Review of ‘Intention Offloading’</a> — Gilbert et al., <em>Psychonomic Bulletin &amp; Review</em>, 2023.</p>
+            </aside>
+            <div class="concept-body">
+              <p>사람은 자신의 기억에만 의존하지 않아. 현관 앞에 가져갈 물건을 놓아두거나, 특정 장소에 도착하면 알림이 발생하도록 설정하는 등의 행동을 해.</p>
+              <p>이것은 미래의 행동을 잊지 않기 위해 의도를 외부 환경에 저장하는 방식이야. 이 연구는 외부 기억 도구의 활용이 메타인지와 어떻게 연결되는지도 다뤄. <a class="cite" href="https://doi.org/10.3758/s13423-022-02139-4" rel="noopener" target="_blank">Source</a></p>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Prospective Spatial Memory</strong></p>
+                <p>현재 로봇 연구에서는 "어제 어디에 있었지?"라는 retrospective memory에 집중하는 경우가 많아. 반면 다음과 같은 기능은 prospective memory에 해당해.</p>
+                <blockquote><p>"다음에 3층에 갈 일이 생기면 지난번에 발견한 고장 난 문도 확인해."</p></blockquote>
+                <p>이 명령을 단순한 task queue에 저장하는 게 아니라, 미래 공간 경험에 결합된 잠재적 행동 의도로 저장하는 거야.</p>
+                <p>특히 암묵적 인간 지시를 이해하고 상호작용하는 APRL의 AIMS 연구 방향과 맞닿아 있으며, 장기적으로는 인간이 수십 개의 불완전한 요구를 로봇에 전달해도 로봇이 일상 활동 중 적절한 기회를 발견해 수행하는 <strong>Opportunistic Embodied Intelligence</strong>로 발전할 수 있어.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 09 -->
+        <article id="concept-09" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">09</div>
+            <div class="concept-title-wrap">
+              <h3>09. History-Enriched Objects — 모든 공간과 물체에는 사용의 역사가 존재한다</h3>
+              <div class="field">정보 시각화 · HCI</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 논문</strong></p>
+              <p><a href="https://doi.org/10.1080/01972243.1994.9960164">History-enriched digital objects: Prototypes and policy issues</a> — William Hill and James Hollan, 1994.</p>
+            </aside>
+            <div class="concept-body">
+              <p>1990년대 HCI 연구에서 등장한 개념이야. 오래된 책의 손때나 계단의 마모처럼, 디지털 객체에도 사용의 흔적을 남기는 방법을 연구했어.</p>
+              <p>문서에서 많이 읽힌 부분, 많이 수정된 부분 등을 문서 자체에 시각적으로 표현하는 방식이지. <a class="cite" href="https://doi.org/10.1080/01972243.1994.9960164" rel="noopener" target="_blank">Source</a></p>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Experience-Enriched Spatial Maps</strong></p>
+                <figure class="diagram">
+                  <span class="fig-badge">FIG. 05</span>
+                  <svg aria-label="" role="img" viewBox="0 0 330 174" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0 0)"><rect fill="none" height="127" rx="2" stroke="currentColor" stroke-opacity=".65" stroke-width="1.5" width="148" x="5" y="22"></rect><path d="M5 74 H54 M72 74 H153 M92 22 V51 M92 90 V149 M5 112 H35 M54 112 H92" fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="2"></path><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="79" y="12">Conventional Map</text></g><g transform="translate(172 0)"><rect fill="none" height="127" rx="2" stroke="currentColor" stroke-opacity=".65" stroke-width="1.5" width="148" x="5" y="22"></rect><path d="M5 74 H54 M72 74 H153 M92 22 V51 M92 90 V149 M5 112 H35 M54 112 H92" fill="none" stroke="currentColor" stroke-opacity=".65" stroke-width="2"></path><text fill="currentColor" font-size="11" font-weight="600" text-anchor="middle" x="79" y="12">Experience-Enriched Map</text></g><path d="M195 135 L220 135 L236 104 L236 61 L282 61 L301 40" fill="none" stroke="#0d9488" stroke-linecap="round" stroke-opacity=".22" stroke-width="17"></path><path d="M195 135 L220 135 L236 104 L236 61 L282 61 L301 40" fill="none" stroke="#0d9488" stroke-linecap="round" stroke-opacity=".85" stroke-width="4"></path><circle cx="296" cy="125" fill="#dc2626" fill-opacity=".15" r="15"></circle><circle cx="296" cy="125" fill="#dc2626" fill-opacity=".8" r="5"></circle><circle cx="222" cy="44" fill="#d97706" fill-opacity=".18" r="13"></circle><circle cx="222" cy="44" fill="#d97706" r="4"></circle><text fill="currentColor" font-size="10" text-anchor="middle" x="79" y="164">Geometry</text><text fill="currentColor" font-size="10" text-anchor="middle" x="251" y="164">Geometry + Interaction History</text></svg>
+                  <div class="legend"><span><i style="background:#0d9488"></i>Repeated use</span><span><i style="background:#dc2626"></i>Failure history</span><span><i style="background:#d97706"></i>Human interaction</span></div>
+                </figure>
+                <p>로봇이 어떤 장소에서 반복적으로 실패했는지, 어떤 물체를 자주 사용했는지, 어디에서 사람에게 도움을 받았는지에 관한 경험을 공간 자체의 속성으로 표현하는 거야.</p>
+                <p>단순한 traversal frequency map보다 훨씬 발전된, <strong>경험을 통해 성숙하는 지도</strong>가 연구 대상이 될 수 있어.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article id="concept-10" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">10</div>
+            <div class="concept-title-wrap">
+              <h3>10. Open Building — 서로 다른 시간 척도를 가진 공간의 계층</h3>
+              <div class="field">건축학 · 건축물의 생애주기</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 자료</strong></p>
+              <p><a href="https://www.routledge.com/The-Common-Place-The-Ordinary-Experience-of-Housing/King/p/book/9780367857387">Supports: An Alternative to Mass Housing</a> — N. J. Habraken, 네덜란드어 초판 1962.</p>
+              <p><a href="https://doi.org/10.3390/app11104483">Adaptability of Buildings: A Critical Review on the Concept Evolution</a> — 2021.</p>
+            </aside>
+            <div class="concept-body">
+              <p>Habraken의 Open Building은 건축물을 지속성이 높은 공용 구조와 사용자가 변경할 수 있는 내부 구성으로 분리해 이해해. 이후 발전한 Stewart Brand의 Shearing Layers는 건축물의 구성 요소가 서로 다른 속도로 변화한다는 개념이야. <a class="cite" href="https://doi.org/10.3390/app11104483" rel="noopener" target="_blank">Source</a></p>
+              <figure class="diagram">
+                <span class="fig-badge">FIG. 06</span>
+                <svg aria-label="건축물 구성 요소에 따른 변화 시간 척도의 개념적 구분." role="img" viewBox="0 0 330 218" xmlns="http://www.w3.org/2000/svg"><rect fill="#64748b" fill-opacity="0.12" height="25" rx="4" width="310" x="8" y="7"></rect><text fill="currentColor" font-size="11" font-weight="600" x="16" y="23">Site</text><text fill="currentColor" font-size="10" text-anchor="end" x="321" y="23">Very slow</text><rect fill="#64748b" fill-opacity="0.16" height="25" rx="4" width="278" x="8" y="37"></rect><text fill="currentColor" font-size="11" font-weight="600" x="16" y="53">Structure</text><text fill="currentColor" font-size="10" text-anchor="end" x="321" y="53">Decades–centuries</text><rect fill="#64748b" fill-opacity="0.2" height="25" rx="4" width="247" x="8" y="67"></rect><text fill="currentColor" font-size="11" font-weight="600" x="16" y="83">Skin</text><text fill="currentColor" font-size="10" text-anchor="end" x="321" y="83">Decades</text><rect fill="#0d9488" fill-opacity="0.24" height="25" rx="4" width="216" x="8" y="97"></rect><text fill="currentColor" font-size="11" font-weight="600" x="16" y="113">Services</text><text fill="currentColor" font-size="10" text-anchor="end" x="321" y="113">Years–decades</text><rect fill="#0d9488" fill-opacity="0.28" height="25" rx="4" width="185" x="8" y="127"></rect><text fill="currentColor" font-size="11" font-weight="600" x="16" y="143">Space plan</text><text fill="currentColor" font-size="10" text-anchor="end" x="321" y="143">Years</text><rect fill="#0d9488" fill-opacity="0.32" height="25" rx="4" width="154" x="8" y="157"></rect><text fill="currentColor" font-size="11" font-weight="600" x="16" y="173">Stuff</text><text fill="currentColor" font-size="10" text-anchor="end" x="321" y="173">Days–months</text><path d="M9 194 H318 M313 189 L318 194 L313 199" fill="none" stroke="currentColor" stroke-opacity=".5"></path><text fill="currentColor" font-size="10" x="9" y="211">More adaptive</text><text fill="currentColor" font-size="10" text-anchor="end" x="320" y="211">More persistent</text></svg>
+                <figcaption>건축물 구성 요소에 따른 변화 시간 척도의 개념적 구분.</figcaption>
+              </figure>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Multi-Timescale Spatial Memory</strong></p>
+                <p>기하학적 구조, 이동 가능한 물체, 공간의 기능, 인간의 활동 규범을 서로 다른 시간 척도와 갱신 정책으로 관리하는 거야.</p>
+                <p>다만 이 주제는 기존 lifelong mapping에서도 이미 여러 시간 척도를 이용한 연구가 존재하기 때문에, 단순한 multi-timescale map만으로는 충분히 독창적이지 않아. <strong>변화에 대한 권한, 기능, 의존 관계</strong>까지 계층적으로 모델링해야 건축학에서 새로운 것을 가져오는 의미가 있어.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11 -->
+        <article id="concept-11" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">11</div>
+            <div class="concept-title-wrap">
+              <h3>11. Distributed Situation Awareness — 공간지능은 개별 로봇의 능력이 아닐 수 있다</h3>
+              <div class="field">인간공학 · 사회기술 시스템</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 논문</strong></p>
+              <p><a href="https://doi.org/10.1016/j.apergo.2021.103599">Distributed situation awareness: From awareness in individuals and teams to the awareness of technologies, sociotechnical systems, and societies</a> — <em>Applied Ergonomics</em>, 2022.</p>
+            </aside>
+            <div class="concept-body">
+              <p>전통적인 Situation Awareness는 개인이 현재 상황을 얼마나 잘 이해하는가를 다뤄. Distributed Situation Awareness는 상황 인식이 개인 내부에만 존재하는 것이 아니라 여러 시스템 구성 요소의 상호작용에 분산돼 있다고 봐. <a class="cite" href="https://doi.org/10.1016/j.apergo.2021.103599" rel="noopener" target="_blank">Source</a></p>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Distributed but Personal Spatial Memory</strong></p>
+                <p>로봇 A는 통로의 상태를 알고, 로봇 B는 인간의 작업 의도를 알고, 로봇 C는 대체 경로를 알고 있을 수 있어.</p>
+                <p>이때 모든 로봇의 기억을 하나의 global map으로 통합하는 것이 반드시 최적은 아니야.</p>
+                <p>각 로봇이 자신의 embodiment, 경험, 역할에 맞는 기억을 유지하면서 필요한 순간에 다른 로봇의 기억을 활용할 수도 있어.</p>
+                <p>이는 APRL의 공개 과제인 Robot-Web(Self-evolving Robot-Web Navigation Intelligence) 및 협력 모빌리티 지능 연구와 직접 연결할 수 있고, 기존 multi-robot SLAM을 넘어 <strong>집단적 공간지능의 정보구조</strong> 자체를 연구하는 방향이야.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12 -->
+        <article id="concept-12" class="concept-article">
+          <div class="concept-header-bar">
+            <div class="concept-giant-num" aria-hidden="true">12</div>
+            <div class="concept-title-wrap">
+              <h3>12. Rational Adaptation of Memory — 무엇을 잊어야 하는가에는 환경적 법칙이 있다</h3>
+              <div class="field">인지심리학 · 기억의 계산 이론</div>
+            </div>
+          </div>
+          <div class="concept-split">
+            <aside class="ref-rail">
+              <p><strong>추천 논문</strong></p>
+              <p><a href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x">Reflections of the Environment in Memory</a> — John Anderson and Lael Schooler, <em>Psychological Science</em>, 1991.</p>
+            </aside>
+            <div class="concept-body">
+              <p>이 연구는 인간 기억의 접근성이 과거 경험의 빈도, 최근성, 시간적 패턴과 관련된다는 점에 주목했어.</p>
+              <p>특히 환경에서 특정 정보가 다시 필요해지는 확률과 인간의 기억 특성 사이에 유사한 통계적 관계가 있다는 것을 보여주고, 기억 구조를 환경에 대한 적응으로 설명했어. <a class="cite" href="https://doi.org/10.1111/j.1467-9280.1991.tb00174.x" rel="noopener" target="_blank">Source</a></p>
+              <div class="aprl-extension">
+                <p><strong>APRL 연구로의 확장: Environment-Adaptive Forgetting</strong></p>
+                <p>좋은 공간 기억 시스템은 정보를 많이 저장하는 시스템이 아니라, 미래의 행동에 필요한 경험을 선택적으로 유지하는 시스템이라는 가설을 세울 수 있어.</p>
+                <p>예를 들어 다음과 같은 기억 보존 효용을 정의할 수 있겠지.</p>
+                <div class="equation" data-eq="(2)"><math display="block"><mi>U</mi><mo>(</mo><mi>m</mi><mo>)</mo><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>q</mi><mo>∼</mo><mi>P</mi><mo>(</mo><mi>Q</mi><mo>)</mo></mrow></msub><mo>[</mo><mi>J</mi><mo>(</mo><mi>q</mi><mo>;</mo><mi mathvariant="script">M</mi><mo>)</mo><mo>−</mo><mi>J</mi><mo>(</mo><mi>q</mi><mo>;</mo><mi mathvariant="script">M</mi><mo>∖</mo><mi>m</mi><mo>)</mo><mo>]</mo><mo>−</mo><mi>λ</mi><mi>C</mi><mo>(</mo><mi>m</mi><mo>)</mo></math></div>
+                <p>여기서 <math><mi>J</mi></math>는 임무 성과, <math><mi>P</mi><mo>(</mo><mi>Q</mi><mo>)</mo></math>는 미래 임무의 분포, <math><mi>C</mi><mo>(</mo><mi>m</mi><mo>)</mo></math>은 기억 유지 비용이야. 위 수식은 원 논문의 수식이 아니라 APRL에서 발전시킬 수 있는 연구 목적함수의 예시야.</p>
+                <p>중요한 것은 발생 빈도가 낮더라도 실패 시 치명적인 사건은 보존해야 한다는 점이야. 앞서 소개한 Resilience Debt 개념과 결합하면 훨씬 강력한 연구가 될 수 있어.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FURTHER CONCEPTS -->
+    <section id="sec-3" class="light-section">
+      <div class="container">
+        <h2>3. 추가로 탐색할 가치가 높은 개념</h2>
+        <div class="table-wrap"><table><thead><tr><th>개념</th><th>분야</th><th>APRL에 주는 연구 질문</th></tr></thead><tbody><tr><td><a href="https://doi.org/10.1111/j.1538-4632.2005.00575.x">Time Geography</a></td><td>지리학</td><td>실제 이동 경험뿐 아니라 이동 가능성의 범위까지 기억할 수 있는가?</td></tr><tr><td><a href="https://doi.org/10.1109/21.156574">Ecological Interface Design</a></td><td>인간공학</td><td>공간 기억을 물체보다 기능 및 목적의 계층으로 표현해야 하지 않는가?</td></tr><tr><td><a href="https://doi.org/10.1287/isre.7.1.111">Ecology of Infrastructure</a></td><td>과학기술학</td><td>공간의 기반시설은 절대적 속성인가, 행위자와 환경 사이의 관계인가?</td></tr><tr><td><a href="https://doi.org/10.1038/s44159-025-00432-2">Cognitive Offloading</a></td><td>인지과학</td><td>외부 메모리에 의존하는 로봇은 외부 메모리가 사라졌을 때 얼마나 취약해지는가?</td></tr><tr><td><a href="https://doi.org/10.1111/1745-5871.12683">Social-Ecological Memory</a></td><td>사회생태학</td><td>개별 로봇이 교체돼도 집단의 공간 경험을 지속시킬 수 있는가?</td></tr></tbody></table></div>
+        <div class="prism-callout">
+          <p>특히 Time Geography의 <strong>Space-Time Prism</strong>은 로봇이 방문했던 위치뿐 아니라, 당시의 능력과 시간 제약 아래 방문할 수 있었던 위치를 표현한다는 점에서 흥미로워. 이동 가능성이 로봇마다 다르다는 점까지 고려하면 개인화된 공간 기억에 대한 수학적 기반이 될 수 있어. <a class="cite" href="https://doi.org/10.1111/j.1538-4632.2005.00575.x" rel="noopener" target="_blank">Source</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DARK FULL-BLEED PARADIGM BREAK -->
+    <section id="sec-4" class="dark-band">
+      <div class="container">
+        <h2>4. 이 개념들을 종합하면 APRL의 새로운 연구 패러다임이 나온다</h2>
+        <p>내가 보기에 개별 개념을 하나씩 논문화하는 것보다, 이들의 공통적인 메시지를 추출하는 것이 더 중요해.</p>
+        <h3>From World Representation to Experience-Based World Understanding</h3>
+        <div class="framework">
+          <div class="generation">
+            <small>First Generation</small>
+            <div class="gtitle">Spatial Mapping</div>
+            <small>Where are things?</small>
+            <span>Geometry · Localization · Topology</span>
+          </div>
+          <div class="down">↓</div>
+          <div class="generation">
+            <small>Second Generation</small>
+            <div class="gtitle">Semantic World Modeling</div>
+            <small>What is in the world?</small>
+            <span>Objects · Semantics · Affordances</span>
+          </div>
+          <div class="down">↓</div>
+          <div class="generation proposed">
+            <small>Third Generation · Proposed APRL Direction</small>
+            <div class="gtitle">Situated Spatial Memory</div>
+            <small>What has this world become to me?</small>
+            <div class="ggrid">
+              <div><strong>Identity</strong><small>What persists?</small></div>
+              <div><strong>History</strong><small>What has changed?</small></div>
+              <div><strong>Epistemology</strong><small>How do I know?</small></div>
+              <div><strong>Behaviour</strong><small>What happens here?</small></div>
+              <div><strong>Intention</strong><small>What should I do later?</small></div>
+              <div><strong>Resilience</strong><small>How can I recover?</small></div>
+            </div>
+          </div>
+        </div>
+        <p>기존 SLAM은 세상을 객관적으로 표현하려고 했고, 최근 Spatial AI는 세상을 의미론적으로 이해하려고 해.</p>
+        <p>그러나 그다음 단계에서는 로봇이 자신과 세계 사이에 형성된 <strong>관계의 역사</strong>를 이해해야 한다고 생각해.</p>
+        <p>공간 기억을 개념적으로 다음과 같이 표현할 수 있어.</p>
+        <div class="equation" data-eq="(3)"><math display="block"><msub><mi mathvariant="script">M</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>=</mo><mo>(</mo><msub><mi mathvariant="script">W</mi><mi>t</mi></msub><mo>,</mo><msub><mi mathvariant="script">H</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="script">K</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="script">I</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><msub><mi mathvariant="script">R</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>)</mo></math></div>
+        <div class="table-wrap"><table><thead><tr><th>구성 요소</th><th>의미</th></tr></thead><tbody><tr><td><math><msub><mi mathvariant="script">W</mi><mi>t</mi></msub></math></td><td>현재 세계에 대한 모델</td></tr><tr><td><math><msub><mi mathvariant="script">H</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></math></td><td>로봇 <math><mi>i</mi></math>와 세계 사이의 경험 역사</td></tr><tr><td><math><msub><mi mathvariant="script">K</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></math></td><td>지식의 출처, 신뢰도, 추론 근거</td></tr><tr><td><math><msub><mi mathvariant="script">I</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></math></td><td>인간의 의도 및 미래 행동에 대한 약속</td></tr><tr><td><math><msub><mi mathvariant="script">R</mi><mrow><mi>i</mi><mo>,</mo><mi>t</mi></mrow></msub></math></td><td>실패와 교란에서 회복할 수 있는 능력에 관한 기억</td></tr></tbody></table></div>
+        <p>이렇게 보면 <strong>Spatial Memory는 World Model에 시간축을 추가한 것과 근본적으로 다르다</strong>는 주장을 할 수 있어.</p>
+        <p>같은 세계 모델을 공유하는 두 로봇도 경험, 의도, 신뢰하는 정보, 실패 이력이 서로 다르다면 동일한 공간 기억을 가지지 않는 것이지.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 5~15 YEAR HORIZONTAL ROADMAP -->
+    <section id="sec-5" class="light-section">
+      <div class="container">
+        <h2>5. 향후 5~15년 연구 로드맵</h2>
+        <div class="roadmap">
+          <div class="milestone">
+            <div class="years"><strong>2027–29</strong><small>Foundation</small></div>
+            <div class="milestone-body">
+              <strong>The Science of Spatial Change</strong>
+              <p>Identity-based change, recursive event memory, archaeological stratigraphy를 기반으로 공간 기억의 기본 단위와 변화 표현을 정의해.</p>
+              <small>성과: 새로운 문제 정의, 데이터셋, 평가 프로토콜, 기억 표현 이론</small>
+            </div>
+          </div>
+          <div class="milestone">
+            <div class="years"><strong>2029–32</strong><small>Expansion</small></div>
+            <div class="milestone-body">
+              <strong>Situated and Intentional Memory</strong>
+              <p>Behaviour settings와 prospective memory를 통해 공간 이해를 인간의 행동, 의도, 사회적 맥락과 결합해.</p>
+              <small>성과: 생활환경 장기 실증, 개인화 공간지능, 기회주의적 임무 수행</small>
+            </div>
+          </div>
+          <div class="milestone">
+            <div class="years"><strong>2032–36</strong><small>Integration</small></div>
+            <div class="milestone-body">
+              <strong>Resilient Memory Ecosystems</strong>
+              <p>기억의 보존과 망각, 로봇 간 기억 공유, 환경에 분산된 기억을 통합해.</p>
+              <small>성과: 장기 운영 로봇 집단, 기억 기반 자율 복구, 집단적 공간지능</small>
+            </div>
+          </div>
+          <div class="milestone">
+            <div class="years"><strong>2036–41</strong><small>Grand Vision</small></div>
+            <div class="milestone-body">
+              <strong>Self-Developing Embodied Intelligence</strong>
+              <p>물리적 세계와 장기간 상호작용하면서 새로운 지식을 스스로 생성하고 자신의 경험에 비추어 지식과 행동을 수정하는 지능으로 발전시켜.</p>
+              <small>성과: 경험을 통해 성숙하는 지속 가능한 로봇 지능</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: IMMEDIATE STUDENT TOPICS -->
+    <section id="sec-6" class="light-section">
+      <div class="container">
+        <h2>6. 당장 APRL 학생들에게 맡길 만한 연구 주제</h2>
+        <p>연구의 장기적 독창성과 초기 검증 가능성을 함께 고려하면 다음 다섯 가지가 현실적인 출발점이야.</p>
+        <div class="table-wrap"><table><thead><tr><th>논문 주제 후보</th><th>핵심 평가 지표</th><th>초기 실현 가능성</th></tr></thead><tbody><tr><td><strong>Behavioural Scene Graphs</strong></td><td>행동 맥락 인식, 사회적 임무 성공률</td><td><span class="feas-pill feas-high">높음</span></td></tr><tr><td><strong>Identity-Preserving Lifelong SLAM</strong></td><td>객체 정체성 유지, 장소 정체성 추론</td><td><span class="feas-pill feas-very-high">매우 높음</span></td></tr><tr><td><strong>Resilience Debt in Robot Memory</strong></td><td>교란 이후 회복률, 복구 비용, 기억의 인과적 기여</td><td><span class="feas-pill feas-high">높음</span></td></tr><tr><td><strong>Spatial Memory Source Monitoring</strong></td><td>지식 출처 정확도, 불확실성 calibration</td><td><span class="feas-pill feas-high">높음</span></td></tr><tr><td><strong>Spatial Archaeology</strong></td><td>미관측 사건 추론, 상대적 사건 순서 복원</td><td><span class="feas-pill feas-mid">중간</span></td></tr></tbody></table></div>
+        <p>특히 AIMS(메모리 증강 공간지능·암묵적 인간 지시 상호작용), Spatial-RFM(비정형 환경 내비게이션용 공간지능 파운데이션 모델), Robot-Web(자기진화형 다중 로봇 내비게이션) 등 공개된 APRL의 주요 연구 축과 연계된 시뮬레이션 및 실환경 테스트베드를 활용하면 완전히 새로운 연구 인프라를 처음부터 구축하지 않고도 초기 가설들을 검증할 수 있어. <a class="cite" href="https://team-aprl.github.io/projects.html" rel="noopener" target="_blank">Projects</a></p>
+        <p>한 가지 주의할 점은 최신 로봇 연구에서도 일부 유사한 방향이 이미 등장하고 있다는 거야. 예를 들어 2026년에는 <a href="https://arxiv.org/abs/2606.03787">Worth Remembering: Surprise-Gated Robot Episodic Memory</a>, <a href="https://arxiv.org/abs/2608.10449">Persistent Baseline-Delta Active Graphs</a> 같은 프리프린트가 공개됐어. 각각 선택적 기억과 지속적인 객체 상태 갱신을 다루고 있어. <a class="cite" href="https://arxiv.org/abs/2606.03787" rel="noopener" target="_blank">Source 1</a> <a class="cite" href="https://arxiv.org/abs/2608.10449" rel="noopener" target="_blank">Source 2</a></p>
+        <p>따라서 단순히 memory module을 추가하거나 객체의 변화를 추적하는 정도가 아니라, <strong>기억의 본질에 관한 새로운 가설과 그 가설을 검증하는 평가 방법을 APRL이 선점하는 것</strong>이 중요해.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 7: PRIORITY READING LIST -->
+    <section id="sec-7" class="light-section">
+      <div class="container">
+        <h2>7. 내가 가장 먼저 읽어볼 논문 5편</h2>
+        <div class="checklist">
+          <div class="checkhead"><strong>Priority Reading List</strong><small id="count">0 / 5</small></div>
+          <div aria-valuemax="5" aria-valuemin="0" aria-valuenow="0" class="progress" role="progressbar"><div id="bar"></div></div>
+          <div class="checkrow"><label><input id="paper-0" type="checkbox"/><span><strong>Behaviour Settings (2024)</strong><small>공간 표현의 기본 단위 재정의</small></span></label><a aria-label="Open Behaviour Settings (2024)" class="external" href="https://doi.org/10.1098/rstb.2023.0283" rel="noopener" target="_blank">↗</a></div>
+          <div class="checkrow"><label><input id="paper-1" type="checkbox"/><span><strong>Ecological Memory (2016)</strong><small>기억과 회복탄력성의 관계</small></span></label><a aria-label="Open Ecological Memory (2016)" class="external" href="https://doi.org/10.1002/fee.1311" rel="noopener" target="_blank">↗</a></div>
+          <div class="checkrow"><label><input id="paper-2" type="checkbox"/><span><strong>Identity-Based Change (2000)</strong><small>변화와 동일성의 수학적 개념</small></span></label><a aria-label="Open Identity-Based Change (2000)" class="external" href="https://doi.org/10.1080/136588100240813" rel="noopener" target="_blank">↗</a></div>
+          <div class="checkrow"><label><input id="paper-3" type="checkbox"/><span><strong>Recursive Event Memory (2025)</strong><small>기억 갱신의 근본 원리</small></span></label><a aria-label="Open Recursive Event Memory (2025)" class="external" href="https://doi.org/10.1016/j.tics.2024.11.008" rel="noopener" target="_blank">↗</a></div>
+          <div class="checkrow"><label><input id="paper-4" type="checkbox"/><span><strong>Epistemic Generationism (2025)</strong><small>기억과 새로운 지식의 관계</small></span></label><a aria-label="Open Epistemic Generationism (2025)" class="external" href="https://doi.org/10.1007/s44204-025-00292-w" rel="noopener" target="_blank">↗</a></div>
+        </div>
+        <p>이번 탐색에서는 원 논문, 학술지의 초록 및 공개 본문을 중심으로 조사했어. 우선순위와 15년 로드맵은 APRL의 연구 방향을 기준으로 내가 제안한 것이며, 체계적인 전수 문헌 조사나 로보틱스 선행연구 대비 독창성 검증까지 완료한 것은 아니야.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 8: DARK FULL-BLEED FINALE -->
+    <section id="sec-8" class="dark-band">
+      <div class="container">
+        <h2>8. 최종적으로 얻은 통찰</h2>
+        <p>앞으로 foundation model의 성능이 계속 발전한다면, 개별적인 perception, language understanding, action generation 능력은 상당 부분 범용화될 가능성이 있어.</p>
+        <p>그런데 로봇이 특정 물리적 세계에서 10년간 살아가면서 획득한 경험, 인간과 형성한 관계, 실패에서 배운 교훈, 아직 수행하지 못한 의도는 범용 foundation model만으로 대체하기 어려워.</p>
+        <p>그것은 모델의 파라미터가 아니라 <strong>로봇과 세계 사이에서 실제로 발생한 역사의 산물</strong>이기 때문이야.</p>
+        <p>APRL이 장기적으로 선점할 만한 연구 질문을 하나로 압축하면 다음과 같아.</p>
+        <blockquote class="monumental-quote">
+          <p><strong>How does embodied experience accumulate into persistent, personal, and actionable spatial intelligence?</strong></p>
+          <p>체화된 경험은 어떻게 지속적이고 개별화되며 행동 가능한 공간지능으로 축적되는가?</p>
+        </blockquote>
+        <p>이 질문은 특정 VLM, VLA, SLAM 아키텍처의 유행에 의존하지 않아. 오히려 기반 모델이 강력해질수록 더욱 중요해질 수 있는 독립적인 연구 영역이라고 생각해.</p>
+
+        <footer class="archive-note">2026-12-13 · 대화 답변 보존본. 본문, 표, 수식 및 도식은 이전 답변을 재현했으며, ChatGPT 전용 출처 칩은 답변에 표시된 원문 링크를 이용한 링크로 대체했어. 참고문헌의 신규 사실 검증은 수행하지 않았어.</footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- QUICK SEARCH MODAL -->
+  <div id="searchBackdrop" class="search-backdrop" onclick="if(event.target===this) closeSearchModal()">
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="빠른 검색">
+      <div class="search-input-row">
+        <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--cobalt-bright);">SEARCH</span>
+        <input id="searchInput" type="text" class="search-input" placeholder="개념, 키워드, 논문명 검색..." autocomplete="off" />
+        <button type="button" class="nav-btn" onclick="closeSearchModal()">ESC</button>
+      </div>
+      <div id="searchResults" class="search-results">
+        <div class="search-empty">검색어를 입력하세요 (예: Behaviour Settings, Resilience Debt, Harris Matrix)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Live Scroll Progress Bar
+    function updateScrollProgress() {
+      const top = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = height > 0 ? Math.min(100, Math.max(0, (top / height) * 100)) : 0;
+      document.getElementById('scrollProgress').style.width = pct.toFixed(1) + '%';
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+    // 2. Smooth Scroll & Highlight
+    function jumpTo(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.remove('concept-flash');
+      void el.offsetWidth;
+      el.classList.add('concept-flash');
+    }
+
+    // 3. Section 1 Filter Pills (All / 5/5 / 4/5)
+    function filterConcepts(tier, btn) {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.ranking-grid .rank').forEach(card => {
+        const show = tier === 'all' || card.dataset.tier === tier;
+        card.classList.toggle('hidden-card', !show);
+      });
+    }
+
+    // 4. Active Nav Pill Tracking
+    function initNavSpy() {
+      const sections = document.querySelectorAll('#manifestoMain > section');
+      const pills = document.querySelectorAll('.nav-pill');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            let id = entry.target.id;
+            if (id === 'sec-2') id = 'sec-1';
+            pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === '#' + id));
+          }
+        });
+      }, { rootMargin: '-80px 0px -65% 0px', threshold: 0 });
+      sections.forEach(s => observer.observe(s));
+    }
+
+    // 5. Priority Reading List Persistence (Exact Key)
+    function initChecklist() {
+      const boxes = [...document.querySelectorAll('.checkrow input')];
+      const key = 'aprl-spatial-memory-reading-2026-12-13';
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || '[]');
+        boxes.forEach((b, i) => { b.checked = !!saved[i]; });
+      } catch (e) {}
+
+      function update() {
+        const n = boxes.filter(b => b.checked).length;
+        document.getElementById('count').textContent = `${n} / 5`;
+        document.getElementById('bar').style.width = `${n * 20}%`;
+        document.querySelector('.progress').setAttribute('aria-valuenow', n);
+        try { localStorage.setItem(key, JSON.stringify(boxes.map(b => b.checked))); } catch (e) {}
+      }
+      boxes.forEach(b => b.addEventListener('change', update));
+      update();
+    }
+
+    // 6. Quick Search Modal ('/' or Ctrl+K / Cmd+K)
+    const searchBackdrop = document.getElementById('searchBackdrop');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+    let searchIndex = [];
+    let currentMatches = [];
+
+    function buildSearchIndex() {
+      const nodes = document.querySelectorAll('#manifestoMain > section, #manifestoMain article.concept-article');
+      return [...nodes].map(el => {
+        const heading = el.querySelector('h1, h2, h3');
+        return {
+          id: el.id,
+          title: heading ? heading.textContent.trim() : el.id,
+          text: el.textContent.replace(/\s+/g, ' ').trim()
+        };
+      });
+    }
+
+    function openSearchModal() {
+      if (!searchIndex.length) searchIndex = buildSearchIndex();
+      searchBackdrop.classList.add('open');
+      searchInput.value = '';
+      renderSearch('');
+      setTimeout(() => searchInput.focus(), 20);
+    }
+
+    function closeSearchModal() {
+      searchBackdrop.classList.remove('open');
+    }
+
+    function renderSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        currentMatches = [];
+        searchResults.innerHTML = '<div class="search-empty">검색어를 입력하세요 (예: Behaviour Settings, Resilience Debt, Harris Matrix)</div>';
+        return;
+      }
+      currentMatches = searchIndex.filter(item =>
+        item.title.toLowerCase().includes(q) || item.text.toLowerCase().includes(q)
+      ).slice(0, 12);
+
+      if (!currentMatches.length) {
+        searchResults.innerHTML = `<div class="search-empty">"${query}"에 대한 검색 결과가 없습니다.</div>`;
+        return;
+      }
+
+      searchResults.innerHTML = '';
+      currentMatches.forEach((item, idx) => {
+        const pos = item.text.toLowerCase().indexOf(q);
+        const start = Math.max(0, pos - 35);
+        const snippet = (start > 0 ? '...' : '') + item.text.slice(start, start + 115) + '...';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'search-hit' + (idx === 0 ? ' selected' : '');
+        btn.innerHTML = `<span class="search-hit-title">${item.title}</span><span class="search-hit-snippet">${snippet}</span>`;
+        btn.onclick = () => {
+          closeSearchModal();
+          jumpTo(item.id);
+        };
+        searchResults.appendChild(btn);
+      });
+    }
+
+    searchInput.addEventListener('input', e => renderSearch(e.target.value));
+    searchInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && currentMatches.length) {
+        e.preventDefault();
+        closeSearchModal();
+        jumpTo(currentMatches[0].id);
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if ((e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === 'Escape') {
+        closeSearchModal();
+      }
+    });
+
+    // 7. Init
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('main a[href^="http"]').forEach(a => {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      });
+      initNavSpy();
+      initChecklist();
+      updateScrollProgress();
+    });
+  </script>
+</body>
+</html>
